@@ -6,7 +6,7 @@ import { useAuth } from '../context/AuthContext';
 
 const Register = () => {
   const navigate = useNavigate();
-  const { register } = useAuth();
+  const { register, login } = useAuth();
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [acceptTerms, setAcceptTerms] = useState(false);
@@ -68,7 +68,11 @@ const Register = () => {
     setLoading(false);
     
     if (success) {
-      navigate('/login');
+      // Auto login after registration
+      const loginSuccess = login(formData.email, formData.password);
+      if (loginSuccess) {
+        navigate('/dashboard');
+      }
     }
   };
 

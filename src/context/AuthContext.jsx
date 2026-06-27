@@ -48,7 +48,12 @@ export const AuthProvider = ({ children }) => {
     setUsers(updatedUsers);
     localStorage.setItem('taskflow_users', JSON.stringify(updatedUsers));
     
-    toast.success('Account created successfully!');
+    // Auto login after registration
+    const { password: _, ...userWithoutPassword } = newUser;
+    setUser(userWithoutPassword);
+    localStorage.setItem('taskflow_user', JSON.stringify(userWithoutPassword));
+    
+    toast.success('Account created successfully! Welcome!');
     return true;
   };
 
